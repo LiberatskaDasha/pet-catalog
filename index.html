@@ -7,16 +7,68 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Шапка з навігацією та пошуком -->
+    <header>
+        <h1>Каталог тварин</h1>
+        <nav>
+            <a href="#filters">Фільтри</a>
+            <a href="#catalog">Тварини</a>
+            <a href="#care">Догляд</a>
+        </nav>
+    </header>
     
-    <!-- Блок фільтрів за видом/розміром -->
+    <main>
+        <section id="filters">
+            <h2>Фільтри тварин</h2>
+            <form action="#">
+                <label for="species-select">Вид тварини:</label>
+                <select id="species-select" name="species">
+                    <option value="all">Усі види</option>
+                    <option value="dog">Собаки</option>
+                    <option value="cat">Коти</option>
+                    <option value="parrot">Папуги</option>
+                </select>
 
-    <!-- Список карток тварин -->
+                <label for="size-select">Розмір:</label>
+                <select id="size-select" name="size">
+                    <option value="all">Усі розміри</option>
+                    <option value="small">Малий</option>
+                    <option value="medium">Середній</option>
+                    <option value="large">Великий</option>
+                </select>
+            </form>
+        </section>
 
-    <!-- Блок деталей обраної тварини (догляд) -->
+        <section id="catalog">
+            <h2>Тварини</h2>
+            <article>
+                <h3>Золотистий ретривер</h3>
+                <img src="assets/img/dog.jpg" alt="Золотистий ретривер на прогулянці">
+                <p>Дружелюбна та активна собака для всієї родини.</p>
+            </article>
 
-    <!-- Підвал -->
+            <article>
+                <h3>Шотландська висловуха</h3>
+                <img src="assets/img/cat.jpg" alt="Сіра шотландська висловуха кішка">
+                <p>Спокійна, лагідна та дуже затишна кішка.</p>
+            </article>
 
+            <article>
+                <h3>Хвилястий папуга</h3>
+                <img src="assets/img/parrot.jpg" alt="Яскравий зелений хвилястий папуга">
+                <p>Товариський та грайливий птах із яскравим пір'ям.</p>
+            </article>
+        </section>
+    </main>
+
+    <aside id="care">
+        <h2>Деталі догляду за обраною твариною</h2>
+        <p>Для підтримки здоров'я тварини забезпечте регулярне харчування, свіжу воду та щоденні прогулянки або активні ігри.</p>
+    </aside>
+
+    <footer>
+        <p>&copy; Навчальний проєкт «Каталог тварин». Виконано для комп'ютерного практикуму, 2026 н.р.</p>
+    </footer>
+    
     <script src="js/app.js"></script>
 </body>
 </html>

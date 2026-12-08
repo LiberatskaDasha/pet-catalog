@@ -12,20 +12,28 @@ body {
 }
 
 header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
     background-color: #dcecc8;
     padding: 24px;
     border-bottom: 2px solid #a8c69b;
 }
 
 header h1 {
-    margin-top: 0;
-    margin-bottom: 12px;
+    margin: 0;
     font-size: 2rem;
     color: #2f4938;
 }
 
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
 header nav a {
-    margin-right: 16px;
     color: #2f4938;
     font-weight: 600;
     text-decoration: none;
@@ -47,20 +55,33 @@ main section {
 }
 
 #filters form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
     padding: 16px;
     background-color: #f7fbf0;
     border: 1px solid #c8ddb9;
     border-radius: 10px;
 }
 
-#filters select:first-of-type {
-    margin-right: 12px;
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter-field select {
+    width: 100%;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px
 }
 
 .card {
-    max-width: 450px;
     padding: 16px;
-    margin-bottom: 16px;
     background-color: #f7fbf0;
     border: 1px solid #c8ddb9;
     border-radius: 10px;
@@ -71,10 +92,17 @@ main section {
     margin-bottom: 12px;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 .card img {
     display: block;
     width: 200px;
-    height: 200px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 8px;
     margin-bottom: 12px;
@@ -114,4 +142,61 @@ footer {
 
 footer p {
     margin: 0;
+}
+
+@media (min-width: 600px) {
+    #filters form {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .filter-field {
+        flex: 1 1 200px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+        gap: 24px;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 24px;
+        align-items: start;
+    }
+
+    .layout main {
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+        padding: 24px 0;
+    }
+
+    .layout #care {
+        max-width: none;
+        min-width: 0;
+        margin: 24px 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
 }

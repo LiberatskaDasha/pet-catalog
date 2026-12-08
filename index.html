@@ -15,55 +15,64 @@
             <a href="#care">Догляд</a>
         </nav>
     </header>
-    
-    <main>
-        <section id="filters">
-            <h2>Фільтри тварин</h2>
-            <form action="#">
-                <label for="species-select">Вид тварини:</label>
-                <select id="species-select" name="species">
-                    <option value="all">Усі види</option>
-                    <option value="dog">Собаки</option>
-                    <option value="cat">Коти</option>
-                    <option value="parrot">Папуги</option>
-                </select>
 
-                <label for="size-select">Розмір:</label>
-                <select id="size-select" name="size">
-                    <option value="all">Усі розміри</option>
-                    <option value="small">Малий</option>
-                    <option value="medium">Середній</option>
-                    <option value="large">Великий</option>
-                </select>
-            </form>
-        </section>
+    <div class="layout">
+        <main>
+            <section id="filters">
+                <h2>Фільтри тварин</h2>
+                <form action="#">
+                    <div class="filter-field">
+                        <label for="species-select">Вид тварини:</label>
+                        <select id="species-select" name="species">
+                            <option value="all">Усі види</option>
+                            <option value="dog">Собаки</option>
+                            <option value="cat">Коти</option>
+                            <option value="parrot">Папуги</option>
+                        </select>
+                    </div>
 
-        <section id="catalog">
-            <h2>Тварини</h2>
-            <article class="card">
-                <h3>Золотистий ретривер</h3>
-                <img src="assets/img/dog.jpg" alt="Золотистий ретривер на прогулянці">
-                <p>Дружелюбна та активна собака для всієї родини.</p>
-            </article>
+                    <div class="filter-field">
+                        <label for="size-select">Розмір:</label>
+                        <select id="size-select" name="size">
+                            <option value="all">Усі розміри</option>
+                            <option value="small">Малий</option>
+                            <option value="medium">Середній</option>
+                            <option value="large">Великий</option>
+                        </select>
+                    </div>
+                </form>
+            </section>
 
-            <article class="card">
-                <h3>Шотландська висловуха</h3>
-                <img src="assets/img/cat.jpg" alt="Сіра шотландська висловуха кішка">
-                <p>Спокійна, лагідна та дуже затишна кішка.</p>
-            </article>
+            <section id="catalog">
+                <h2>Тварини</h2>
+                
+                <div class="cards">
+                    <article class="card">
+                        <h3>Золотистий ретривер</h3>
+                        <img src="assets/img/dog.jpg" alt="Золотистий ретривер на прогулянці">
+                        <p>Дружелюбна та активна собака для всієї родини.</p>
+                    </article>
 
-            <article class="card">
-                <h3>Хвилястий папуга</h3>
-                <img src="assets/img/parrot.jpg" alt="Яскравий зелений хвилястий папуга">
-                <p>Товариський та грайливий птах із яскравим пір'ям.</p>
-            </article>
-        </section>
-    </main>
+                    <article class="card">
+                        <h3>Шотландська висловуха</h3>
+                        <img src="assets/img/cat.jpg" alt="Сіра шотландська висловуха кішка">
+                        <p>Спокійна, лагідна та дуже затишна кішка.</p>
+                    </article>
 
-    <aside id="care">
-        <h2>Деталі догляду за обраною твариною</h2>
-        <p>Для підтримки здоров'я тварини забезпечте регулярне харчування, свіжу воду та щоденні прогулянки або активні ігри.</p>
-    </aside>
+                    <article class="card">
+                        <h3>Хвилястий папуга</h3>
+                        <img src="assets/img/parrot.jpg" alt="Яскравий зелений хвилястий папуга">
+                        <p>Товариський та грайливий птах із яскравим пір'ям.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <aside id="care">
+            <h2>Деталі догляду за обраною твариною</h2>
+            <p>Для підтримки здоров'я тварини забезпечте регулярне харчування, свіжу воду та щоденні прогулянки або активні ігри.</p>
+        </aside>
+    </div>
 
     <footer>
         <p>&copy; Навчальний проєкт «Каталог тварин». Виконано для комп'ютерного практикуму, 2026 н.р.</p>

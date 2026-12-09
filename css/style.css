@@ -8,7 +8,24 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     color: #2f4938;
-    background-color: #fff9e6;
+    background-color: #fff4d6;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.125rem;
 }
 
 header {
@@ -23,7 +40,6 @@ header {
 
 header h1 {
     margin: 0;
-    font-size: 2rem;
     color: #2f4938;
 }
 
@@ -74,6 +90,15 @@ main section {
     width: 100%;
 }
 
+#filters select {
+    font: inherit;
+    color: #2f4938;
+    background-color: #ffffff;
+    border: 1px solid #c8ddb9;
+    border-radius: 6px;
+    padding: 6px 8px;
+}
+
 .cards {
     display: grid;
     grid-template-columns: 1fr;
@@ -110,6 +135,36 @@ img {
 
 .card p {
     margin: 0;
+}
+
+/* Нечітку вимогу «доброзичливо й затишно» реалізовано через теплу світло-жовту та приглушену зелену палітру.
+   Світлі відтінки створюють спокійний фон і не відвертають увагу від фотографій тварин.
+   Заокруглені кути карток, зображень і бейджів надають оформленню м'якшого та більш цілісного вигляду.
+   Кольорові бейджі допомагають швидко визначити розмір тварини та доповнюють інформацію текстовими підписами. */
+
+.size-badge {
+    display: block;
+    width: fit-content;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.size-badge--large {
+    background-color: #dcecc8;
+    color: #2f4938;
+}
+
+.size-badge--medium {
+    background-color: #f1e4b5;
+    color: #584621;
+}
+
+.size-badge--small {
+    background-color: #e8ddf1;
+    color: #563b68;
 }
 
 #care {
@@ -191,6 +246,10 @@ footer p {
 
     .cards {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card h3 {
+        min-height: 2.6em;
     }
 
     .card img {

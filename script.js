@@ -47,6 +47,8 @@ for (const card of staticCards)
 // Створює картки тварин із масиву даних і додає їх до каталогу.
 function renderAnimals(pets) 
 {
+    listContainer.replaceChildren();
+
     for (const animal of pets) 
     {
         const card = document.createElement('article');
@@ -64,22 +66,35 @@ function renderAnimals(pets)
 
         const title = document.createElement('h3');
         title.textContent = animal.name;
+        card.append(title);
 
-        const sizeBadge = document.createElement('span');
-        sizeBadge.classList.add('size-badge', `size-badge--${animal.size}`);
-        sizeBadge.textContent = animal.sizeLabel;
+        if (animal.size && animal.sizeLabel) 
+        {
+            const sizeBadge = document.createElement('span');
+            sizeBadge.classList.add('size-badge', `size-badge--${animal.size}`);
+            sizeBadge.textContent = animal.sizeLabel;
+            card.append(sizeBadge);
+        }
 
-        const image = document.createElement('img');
-        image.src = animal.image;
-        image.alt = animal.alt;
+        if (animal.image) 
+        {
+            const image = document.createElement('img');
+            image.src = animal.image;
+            image.alt = animal.alt;
+            card.append(image);
+        }
 
         const speciesText = document.createElement('p');
         speciesText.textContent = `Вид: ${animal.speciesLabel}`;
+        card.append(speciesText);
 
-        const description = document.createElement('p');
-        description.textContent = animal.description;
+        if (animal.description) 
+        {
+            const description = document.createElement('p');
+            description.textContent = animal.description;
+            card.append(description);
+        }
 
-        card.append(title, sizeBadge, image, speciesText, description);
         listContainer.append(card);
     }
 }
@@ -88,6 +103,87 @@ renderAnimals(animals);
 
 const petsCount = document.querySelector('#pets-count');
 petsCount.textContent = `Кількість тварин у каталозі: ${animals.length}`;
+
+const petForm = document.querySelector('#pet-form');
+const petNameInput = document.querySelector('#pet-name');
+const petSpeciesSelect = document.querySelector('#pet-species');
+const petAgeInput = document.querySelector('#pet-age');
+const petAgeError = document.querySelector('#pet-age-error');
+
+// Перевіряє вік тварини під час введення та відображає повідомлення про помилку.
+petAgeInput.addEventListener('input', () => 
+{
+    const age = Number(petAgeInput.value);
+
+    if (petAgeInput.value !== '' && (age < 0 || age > 50)) 
+    {
+        const message = 'Вік тварини має бути від 0 до 50 років.';
+
+        petAgeInput.setCustomValidity(message);
+        petAgeError.textContent = message;
+    } 
+    else 
+    {
+        petAgeInput.setCustomValidity('');
+        petAgeError.textContent = '';
+    }
+});
+
+const speciesLabels = 
+{
+    dog: 'Собака',
+    cat: 'Кішка',
+    parrot: 'Папуга'
+};
+
+const speciesFilter = document.querySelector('#species-select');
+
+function renderFilteredAnimals() 
+{
+    const selectedSpecies = speciesFilter.value;
+
+    const filteredAnimals = selectedSpecies === 'all'
+        ? animals
+        : animals.filter(animal => animal.species === selectedSpecies);
+
+    renderAnimals(filteredAnimals);
+}
+
+// Оновлює картки каталогу після зміни вибраного виду тварини.
+speciesFilter.addEventListener('change', renderFilteredAnimals);
+
+// Обробляє надсилання форми та додає нову тварину до каталогу без перезавантаження сторінки.
+petForm.addEventListener('submit', event => 
+{
+    event.preventDefault();
+
+    const name = petNameInput.value.trim();
+    const species = petSpeciesSelect.value;
+    const ageYears = Number(petAgeInput.value);
+
+    if (!name) 
+    {
+        return;
+    }
+
+    const newAnimal = 
+    {
+        name: name,
+        species: species,
+        ageYears: ageYears,
+        speciesLabel: speciesLabels[species],
+        description: 'Додано через форму.'
+    };
+
+    animals.push(newAnimal);
+    
+    speciesFilter.value = 'all';
+    renderFilteredAnimals();
+
+    petsCount.textContent = `Кількість тварин у каталозі: ${animals.length}`;
+
+    petForm.reset();
+});
 
 // Пошук і підрахунок тварин заданого виду.
 function showAnimalsBySpecies(selectedSpecies) 

@@ -259,3 +259,75 @@ footer p {
         aspect-ratio: 1 / 1;
     }
 }
+
+#add-pet {
+    margin-bottom: 24px;
+}
+
+#add-pet h2 {
+    margin-bottom: 12px;
+}
+
+#pet-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+    background-color: #f7fbf0;
+    border: 1px solid #a8c69b;
+    border-radius: 10px;
+}
+
+.pet-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pet-form-field input,
+.pet-form-field select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    font: inherit;
+    color: #2f4938;
+    background-color: #fff;
+    border: 1px solid #a8c69b;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+#pet-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 10px 18px;
+    font: inherit;
+    color: #fff;
+    background-color: #2f4938;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#pet-form button:hover {
+    background-color: #3f6650;
+}
+
+.pet-form-field input:focus-visible,
+.pet-form-field select:focus-visible,
+#pet-form button:focus-visible {
+    outline: 2px solid #2f4938;
+    outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+    #pet-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.pet-form-error {
+    margin: 0;
+    color: #a33d3d;
+    font-size: 0.875rem;
+}

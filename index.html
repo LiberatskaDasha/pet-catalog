@@ -44,6 +44,37 @@
                 </form>
             </section>
 
+            <section id="add-pet">
+                <h2>Додати тварину</h2>
+
+                <form id="pet-form">
+                    <div class="pet-form-field">
+                        <label for="pet-name">Назва тварини:</label>
+                        <input type="text" id="pet-name" name="name" required>
+                    </div>
+
+                    <div class="pet-form-field">
+                        <label for="pet-species">Вид тварини:</label>
+                        <select id="pet-species" name="species" required>
+                            <option value="" selected disabled>Оберіть вид</option>
+                            <option value="dog">Собака</option>
+                            <option value="cat">Кішка</option>
+                            <option value="parrot">Папуга</option>
+                        </select>
+                    </div>
+
+                    <div class="pet-form-field">
+                        <label for="pet-age">Вік (років):</label>
+                        <input type="number" id="pet-age" name="ageYears"
+                            min="0" step="1" required>
+                        <p id="pet-age-error" class="pet-form-error"
+                            aria-live="polite"></p>
+                    </div>
+
+                    <button type="submit">Додати тварину</button>
+                </form>
+            </section>
+
             <section id="catalog">
                 <h2>Тварини</h2>
                 <p id="pets-count">Підрахунок тварин...</p>

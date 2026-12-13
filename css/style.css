@@ -331,3 +331,77 @@ footer p {
     color: #a33d3d;
     font-size: 0.875rem;
 }
+
+#dog-api {
+    margin-top: 24px;
+}
+
+#dog-api h2 {
+    margin-bottom: 12px;
+}
+
+.dog-api-panel {
+    max-width: 450px;
+    padding: 16px;
+    background-color: #f7fbf0;
+    border: 1px solid #a8c69b;
+    border-radius: 10px;
+}
+
+.dog-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 210px;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px dashed #a8c69b;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.dog-image-container p {
+    margin: 0;
+}
+
+.dog-image-container img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+#dog-loading,
+#dog-error {
+    margin: 12px 0 0;
+}
+
+#dog-error {
+    color: #a33d3d;
+}
+
+#dog-refresh {
+    margin-top: 12px;
+    padding: 10px 18px;
+    font: inherit;
+    color: #fff;
+    background-color: #2f4938;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#dog-refresh:hover {
+    background-color: #3f6650;
+}
+
+#dog-refresh:focus-visible {
+    outline: 2px solid #2f4938;
+    outline-offset: 2px;
+}
+
+#dog-refresh:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

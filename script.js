@@ -36,6 +36,8 @@ const animals = [
     }
 ];
 
+const DOG_API_URL = 'https://dog.ceo/api/breeds/image/random';
+
 const listContainer = document.querySelector('#pets-list');
 const staticCards = listContainer.querySelectorAll('.card');
 
@@ -235,3 +237,65 @@ for (const animal of animals)
 {
     console.log(`${animal.name}: ${animal.ageYears} р. = ${ageInMonths(animal.ageYears)} міс.`);
 }
+
+const dogImageContainer = document.querySelector('#dog-image-container');
+const dogLoading = document.querySelector('#dog-loading');
+const dogError = document.querySelector('#dog-error');
+const dogRefreshButton = document.querySelector('#dog-refresh');
+
+// Створює HTML-зображення собаки та відображає його в контейнері.
+function renderDogImage(imageUrl) 
+{
+    const image = document.createElement('img');
+    image.src = imageUrl;
+    image.alt = 'Випадкова фотографія собаки';
+
+    dogImageContainer.replaceChildren(image);
+}
+
+// Завантажує випадкове фото через Dog CEO API: https://dog.ceo/api/breeds/image/random
+async function loadDogImage() 
+{
+    dogLoading.hidden = false;
+    dogError.hidden = true;
+    dogError.textContent = '';
+    dogRefreshButton.disabled = true;
+
+    try 
+    {
+        const response = await fetch(DOG_API_URL);
+
+        if (!response.ok) 
+        {
+            throw new Error(`Помилка HTTP: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (data.status !== 'success') 
+        {
+            throw new Error(`Помилка Dog CEO API: ${data.status}`);
+        }
+
+        console.log('Дані від Dog CEO API:', data);
+        renderDogImage(data.message);
+    } 
+    catch (error) 
+    {
+        dogError.textContent =
+            'Не вдалося завантажити фотографію собаки. Спробуйте ще раз.';
+        dogError.hidden = false;
+
+        console.error('Не вдалося отримати дані Dog CEO API:', error);
+    } 
+    finally 
+    {
+        dogLoading.hidden = true;
+        dogRefreshButton.disabled = false;
+    }
+}
+
+// Повторно завантажує фотографію після натискання кнопки.
+dogRefreshButton.addEventListener('click', loadDogImage);
+
+loadDogImage();

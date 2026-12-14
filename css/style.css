@@ -405,3 +405,28 @@ footer p {
     opacity: 0.6;
     cursor: wait;
 }
+
+.card[role="button"] {
+    cursor: pointer;
+}
+
+.card[role="button"]:focus-visible {
+    outline: 2px solid #2f4938;
+    outline-offset: 3px;
+}
+
+.card--favorite {
+    border-color: #7aa58a;
+    box-shadow: 0 0 0 1px #7aa58a;
+}
+
+.favorite-badge {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 9px;
+    color: #873d59;
+    background-color: #fce5ed;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}

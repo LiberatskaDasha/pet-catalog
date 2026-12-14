@@ -1,7 +1,10 @@
+// Практикум №10: обрано Vue 3 через просте підключення через CDN та реактивне відображення компонентів.
+
 console.log('script.js підключено');
 
 const animals = [
     { 
+        id: 1,
         name: 'Золотистий ретривер',
         species: 'dog',
         ageYears: 2,
@@ -13,6 +16,7 @@ const animals = [
         sizeLabel: 'Великий'
     },
     {
+        id: 2,
         name: 'Шотландська висловуха',
         species: 'cat',
         ageYears: 4,
@@ -24,7 +28,8 @@ const animals = [
         sizeLabel: 'Середній'
     },
     {
-       name: 'Хвилястий папуга',
+        id: 3,
+        name: 'Хвилястий папуга',
         species: 'parrot',
         ageYears: 1,
         speciesLabel: 'Папуга',
@@ -38,70 +43,95 @@ const animals = [
 
 const DOG_API_URL = 'https://dog.ceo/api/breeds/image/random';
 
-const listContainer = document.querySelector('#pets-list');
-const staticCards = listContainer.querySelectorAll('.card');
-
-for (const card of staticCards) 
+// Компонент PetCard замінює ручне створення карток через renderAnimals() із практикуму №7.
+const PetCard = 
 {
-    card.remove();
-}
+    props: 
+    [
+        'name', 'species', 'ageYears',
+        'speciesLabel', 'image', 'alt',
+        'description', 'size', 'sizeLabel'
+    ],
 
-// Створює картки тварин із масиву даних і додає їх до каталогу.
-function renderAnimals(pets) 
-{
-    listContainer.replaceChildren();
-
-    for (const animal of pets) 
+    data() 
     {
-        const card = document.createElement('article');
-        card.classList.add('card');
-        card.dataset.species = animal.species;
+        return {
+            isFavorite: false
+        };
+    },
 
-        if (animal.ageYears < 3) 
+    methods: 
+    {
+        toggleFavorite() 
         {
-            card.classList.add('young');
-        } 
-        else 
-        {
-            card.classList.add('adult');
+            this.isFavorite = !this.isFavorite;
         }
+    },
 
-        const title = document.createElement('h3');
-        title.textContent = animal.name;
-        card.append(title);
+    template: `
+        <article class="card"
+                :class="[ageYears < 3 ? 'young' : 'adult',
+                    { 'card--favorite': isFavorite }]"
+                :data-species="species"
+                role="button"
+                tabindex="0"
+                :aria-pressed="isFavorite"
+                :aria-label="name + (isFavorite ? ': прибрати з обраного' : ': додати до обраного')"
+                @click="toggleFavorite"
+                @keydown.enter.prevent="toggleFavorite"
+                @keydown.space.prevent="toggleFavorite">
 
-        if (animal.size && animal.sizeLabel) 
+            <h3>{{ name }}</h3>
+
+            <span v-if="isFavorite" class="favorite-badge">
+                ♥ Обране
+            </span>
+
+            <span v-if="size && sizeLabel"
+                class="size-badge"
+                :class="'size-badge--' + size">
+                {{ sizeLabel }}
+            </span>
+
+            <img v-if="image" :src="image" :alt="alt || name">
+
+            <p>Вид: {{ speciesLabel }}</p>
+
+            <p v-if="description">{{ description }}</p>
+        </article>
+    `
+};
+
+const petsVue = Vue.createApp(
+{
+    components: 
+    {
+        PetCard
+    },
+
+    data() 
+    {
+        return {
+            pets: animals,
+            selectedSpecies: 'all'
+        };
+    },
+
+    computed: 
+    {
+        filteredPets() 
         {
-            const sizeBadge = document.createElement('span');
-            sizeBadge.classList.add('size-badge', `size-badge--${animal.size}`);
-            sizeBadge.textContent = animal.sizeLabel;
-            card.append(sizeBadge);
+            if (this.selectedSpecies === 'all') 
+            {
+                return this.pets;
+            }
+
+            return this.pets.filter(
+                pet => pet.species === this.selectedSpecies
+            );
         }
-
-        if (animal.image) 
-        {
-            const image = document.createElement('img');
-            image.src = animal.image;
-            image.alt = animal.alt;
-            card.append(image);
-        }
-
-        const speciesText = document.createElement('p');
-        speciesText.textContent = `Вид: ${animal.speciesLabel}`;
-        card.append(speciesText);
-
-        if (animal.description) 
-        {
-            const description = document.createElement('p');
-            description.textContent = animal.description;
-            card.append(description);
-        }
-
-        listContainer.append(card);
     }
-}
-
-renderAnimals(animals);
+}).mount('#pets-list');
 
 const petsCount = document.querySelector('#pets-count');
 petsCount.textContent = `Кількість тварин у каталозі: ${animals.length}`;
@@ -142,13 +172,7 @@ const speciesFilter = document.querySelector('#species-select');
 
 function renderFilteredAnimals() 
 {
-    const selectedSpecies = speciesFilter.value;
-
-    const filteredAnimals = selectedSpecies === 'all'
-        ? animals
-        : animals.filter(animal => animal.species === selectedSpecies);
-
-    renderAnimals(filteredAnimals);
+    petsVue.selectedSpecies = speciesFilter.value;
 }
 
 // Оновлює картки каталогу після зміни вибраного виду тварини.
@@ -170,6 +194,7 @@ petForm.addEventListener('submit', event =>
 
     const newAnimal = 
     {
+        id: petsVue.pets.length + 1,
         name: name,
         species: species,
         ageYears: ageYears,
@@ -177,12 +202,12 @@ petForm.addEventListener('submit', event =>
         description: 'Додано через форму.'
     };
 
-    animals.push(newAnimal);
+    petsVue.pets.push(newAnimal);
     
     speciesFilter.value = 'all';
     renderFilteredAnimals();
 
-    petsCount.textContent = `Кількість тварин у каталозі: ${animals.length}`;
+    petsCount.textContent = `Кількість тварин у каталозі: ${petsVue.pets.length}`;
 
     petForm.reset();
 });

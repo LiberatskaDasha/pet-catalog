@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "name": "Золотистий ретривер",
+    "species": "dog",
+    "ageYears": 2,
+    "speciesLabel": "Собака",
+    "image": "assets/img/dog.jpg",
+    "alt": "Золотистий ретривер на прогулянці",
+    "description": "Дружелюбна та активна собака для всієї родини.",
+    "size": "large",
+    "sizeLabel": "Великий"
+  },
+  {
+    "id": 2,
+    "name": "Шотландська висловуха",
+    "species": "cat",
+    "ageYears": 4,
+    "speciesLabel": "Кішка",
+    "image": "assets/img/cat.jpg",
+    "alt": "Сіра шотландська висловуха кішка",
+    "description": "Спокійна, лагідна та дуже затишна кішка.",
+    "size": "medium",
+    "sizeLabel": "Середній"
+  },
+  {
+    "id": 3,
+    "name": "Хвилястий папуга",
+    "species": "parrot",
+    "ageYears": 1,
+    "speciesLabel": "Папуга",
+    "image": "assets/img/parrot.jpg",
+    "alt": "Яскравий зелений хвилястий папуга",
+    "description": "Товариський та грайливий птах із яскравим пір'ям.",
+    "size": "small",
+    "sizeLabel": "Малий"
+  },
+  {
+    "id": 4,
+    "name": "Бігль",
+    "species": "dog",
+    "ageYears": 5,
+    "speciesLabel": "Собака",
+    "image": "assets/img/dog.jpg",
+    "alt": "Бігль на прогулянці",
+    "description": "Допитливий і енергійний мисливський пес.",
+    "size": "medium",
+    "sizeLabel": "Середній"
+  },
+  {
+    "id": 5,
+    "name": "Мейн-кун",
+    "species": "cat",
+    "ageYears": 3,
+    "speciesLabel": "Кішка",
+    "image": "assets/img/cat.jpg",
+    "alt": "Великий кіт породи мейн-кун",
+    "description": "Великий і добродушний кіт із пухнастим хвостом.",
+    "size": "large",
+    "sizeLabel": "Великий"
+  },
+  {
+    "id": 6,
+    "name": "Корела",
+    "species": "parrot",
+    "ageYears": 2,
+    "speciesLabel": "Папуга",
+    "image": "assets/img/parrot.jpg",
+    "alt": "Папуга корела з жовтим чубчиком",
+    "description": "Музичний птах, який швидко вчиться наспівувати мелодії.",
+    "size": "small",
+    "sizeLabel": "Малий"
+  },
+  {
+    "id": 7,
+    "name": "Такса",
+    "species": "dog",
+    "ageYears": 6,
+    "speciesLabel": "Собака",
+    "image": "assets/img/dog.jpg",
+    "alt": "Такса біля будинку",
+    "description": "Невеликий і сміливий пес, який любить гратися.",
+    "size": "small",
+    "sizeLabel": "Малий"
+  }
+]

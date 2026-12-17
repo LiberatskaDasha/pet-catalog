@@ -12,110 +12,143 @@
     <header>
         <h1>Каталог тварин</h1>
         <nav>
-            <a href="#filters">Фільтри</a>
-            <a href="#catalog">Тварини</a>
-            <a href="#care">Догляд</a>
+            <a href="#/" data-link>Усі тварини</a>
+            <a href="#/species/dog" data-link>Собаки</a>
+            <a href="#/species/cat" data-link>Коти</a>
+            <a href="#/species/parrot" data-link>Папуги</a>
         </nav>
     </header>
 
     <div class="layout">
-        <main>
-            <section id="filters">
-                <h2>Фільтри тварин</h2>
-                <form action="#">
-                    <div class="filter-field">
-                        <label for="species-select">Вид тварини:</label>
-                        <select id="species-select" name="species">
-                            <option value="all">Усі види</option>
-                            <option value="dog">Собаки</option>
-                            <option value="cat">Коти</option>
-                            <option value="parrot">Папуги</option>
-                        </select>
+        <main id="app">
+            <div id="home-view">
+                <section id="filters">
+                    <h2>Фільтри тварин</h2>
+                    <form action="#">
+                        <div class="filter-field">
+                            <label for="species-select">Вид тварини:</label>
+                            <select id="species-select" name="species">
+                                <option value="all">Усі види</option>
+                                <option value="dog">Собаки</option>
+                                <option value="cat">Коти</option>
+                                <option value="parrot">Папуги</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="size-select">Розмір:</label>
+                            <select id="size-select" name="size">
+                                <option value="all">Усі розміри</option>
+                                <option value="small">Малий</option>
+                                <option value="medium">Середній</option>
+                                <option value="large">Великий</option>
+                            </select>
+                        </div>
+                    </form>
+                </section>
+
+                <section id="add-pet">
+                    <h2>Додати тварину</h2>
+
+                    <form id="pet-form">
+                        <div class="pet-form-field">
+                            <label for="pet-name">Назва тварини:</label>
+                            <input type="text" id="pet-name" name="name" required>
+                        </div>
+
+                        <div class="pet-form-field">
+                            <label for="pet-species">Вид тварини:</label>
+                            <select id="pet-species" name="species" required>
+                                <option value="" selected disabled>Оберіть вид</option>
+                                <option value="dog">Собака</option>
+                                <option value="cat">Кішка</option>
+                                <option value="parrot">Папуга</option>
+                            </select>
+                        </div>
+
+                        <div class="pet-form-field">
+                            <label for="pet-age">Вік (років):</label>
+                            <input type="number" id="pet-age" name="ageYears"
+                                min="0" step="1" required>
+                            <p id="pet-age-error" class="pet-form-error"
+                                aria-live="polite"></p>
+                        </div>
+
+                        <div class="pet-form-field">
+                            <label for="pet-photo">Фото (посилання):</label>
+                            <input type="url" id="pet-photo" name="photoUrl"
+                                placeholder="https://example.com/pet.jpg">
+                            <p id="pet-photo-error" class="pet-form-error"
+                                aria-live="polite"></p>
+                        </div>
+
+                        <div class="pet-form-field">
+                            <label for="pet-notes">Нотатки:</label>
+                            <input type="text" id="pet-notes" name="notes"
+                                maxlength="120">
+                        </div>
+
+                        <button type="submit">Додати тварину</button>
+                    </form>
+                </section>
+
+                <section id="catalog">
+                    <h2>Тварини</h2>
+                    <p id="pets-count">Підрахунок тварин...</p>
+                    <p id="storage-status" class="storage-status" role="alert" hidden></p>
+
+                    <div class="cards" id="pets-list">
+                        <pet-card
+                            v-for="pet in filteredPets"
+                            :key="pet.id"
+                            :id="pet.id"
+                            :name="pet.name"
+                            :species="pet.species"
+                            :age-years="pet.ageYears"
+                            :species-label="pet.speciesLabel"
+                            :image="pet.image"
+                            :alt="pet.alt"
+                            :description="pet.description"
+                            :size="pet.size"
+                            :size-label="pet.sizeLabel"
+                            @delete="removePet"
+                        ></pet-card>
                     </div>
+                </section>
 
-                    <div class="filter-field">
-                        <label for="size-select">Розмір:</label>
-                        <select id="size-select" name="size">
-                            <option value="all">Усі розміри</option>
-                            <option value="small">Малий</option>
-                            <option value="medium">Середній</option>
-                            <option value="large">Великий</option>
-                        </select>
+                <section id="aquarium-section">
+                    <h2>Акваріум каталогу</h2>
+
+                    <div class="aquarium-panel">
+                        <canvas id="aquarium" width="720" height="260"
+                            aria-label="Анімація: кожен запис каталогу - одна рибка"></canvas>
+
+                        <p id="aquarium-info" role="status"></p>
+
+                        <button type="button" id="aquarium-toggle">Зупинити анімацію</button>
                     </div>
-                </form>
-            </section>
+                </section>
 
-            <section id="add-pet">
-                <h2>Додати тварину</h2>
+                <section id="dog-api">
+                    <h2>Випадкова тварина із сервера</h2>
 
-                <form id="pet-form">
-                    <div class="pet-form-field">
-                        <label for="pet-name">Назва тварини:</label>
-                        <input type="text" id="pet-name" name="name" required>
+                    <div class="dog-api-panel">
+                        <div id="dog-image-container" class="dog-image-container">
+                            <p>Натисніть «Показати іншу», щоб отримати випадкову тварину із сервера.</p>
+                        </div>
+
+                        <p id="dog-loading" role="status" hidden>
+                            Завантаження даних із сервера...
+                        </p>
+
+                        <p id="dog-error" role="alert" hidden></p>
+
+                        <button type="button" id="dog-refresh">
+                            Показати іншу
+                        </button>
                     </div>
-
-                    <div class="pet-form-field">
-                        <label for="pet-species">Вид тварини:</label>
-                        <select id="pet-species" name="species" required>
-                            <option value="" selected disabled>Оберіть вид</option>
-                            <option value="dog">Собака</option>
-                            <option value="cat">Кішка</option>
-                            <option value="parrot">Папуга</option>
-                        </select>
-                    </div>
-
-                    <div class="pet-form-field">
-                        <label for="pet-age">Вік (років):</label>
-                        <input type="number" id="pet-age" name="ageYears"
-                            min="0" step="1" required>
-                        <p id="pet-age-error" class="pet-form-error"
-                            aria-live="polite"></p>
-                    </div>
-
-                    <button type="submit">Додати тварину</button>
-                </form>
-            </section>
-
-            <section id="catalog">
-                <h2>Тварини</h2>
-                <p id="pets-count">Підрахунок тварин...</p>
-                
-                <div class="cards" id="pets-list">
-                    <pet-card
-                        v-for="pet in filteredPets"
-                        :key="pet.id"
-                        :name="pet.name"
-                        :species="pet.species"
-                        :age-years="pet.ageYears"
-                        :species-label="pet.speciesLabel"
-                        :image="pet.image"
-                        :alt="pet.alt"
-                        :description="pet.description"
-                        :size="pet.size"
-                        :size-label="pet.sizeLabel"
-                    ></pet-card>
-                </div>
-            </section>
-
-            <section id="dog-api">
-                <h2>Випадкове фото собаки</h2>
-
-                <div class="dog-api-panel">
-                    <div id="dog-image-container" class="dog-image-container">
-                        <p>Натисніть «Оновити фото», щоб побачити випадкову собаку.</p>
-                    </div>
-
-                    <p id="dog-loading" role="status" hidden>
-                        Завантаження фотографії...
-                    </p>
-
-                    <p id="dog-error" role="alert" hidden></p>
-
-                    <button type="button" id="dog-refresh">
-                        Оновити фото
-                    </button>
-                </div>
-            </section>
+                </section>
+            </div>
         </main>
 
         <aside id="care">

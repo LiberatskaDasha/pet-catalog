@@ -1,0 +1,13 @@
+{
+  "name": "pet-catalog-server",
+  "version": "1.0.0",
+  "description": "Локальний сервер каталогу домашніх тварин",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -332,6 +332,53 @@ footer p {
     font-size: 0.875rem;
 }
 
+#aquarium-section {
+    margin-top: 24px;
+}
+
+#aquarium-section h2 {
+    margin-bottom: 12px;
+}
+
+.aquarium-panel {
+    max-width: 752px;
+    padding: 16px;
+    background-color: #f7fbf0;
+    border: 1px solid #a8c69b;
+    border-radius: 10px;
+}
+
+#aquarium {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+#aquarium-info {
+    margin: 12px 0 0;
+}
+
+#aquarium-toggle {
+    margin-top: 12px;
+    padding: 10px 18px;
+    font: inherit;
+    color: #fff;
+    background-color: #2f4938;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#aquarium-toggle:hover {
+    background-color: #3f6650;
+}
+
+#aquarium-toggle:focus-visible {
+    outline: 2px solid #2f4938;
+    outline-offset: 2px;
+}
+
 #dog-api {
     margin-top: 24px;
 }
@@ -420,6 +467,37 @@ footer p {
     box-shadow: 0 0 0 1px #7aa58a;
 }
 
+.storage-status {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    color: #7a2e2e;
+    background-color: #fbe3e0;
+    border: 1px solid #a33d3d;
+    border-radius: 8px;
+}
+
+.delete-btn {
+    margin-top: 12px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 0.875rem;
+    color: #a33d3d;
+    background-color: #fff;
+    border: 1px solid #a33d3d;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    color: #fff;
+    background-color: #a33d3d;
+}
+
+.delete-btn:focus-visible {
+    outline: 2px solid #a33d3d;
+    outline-offset: 2px;
+}
+
 .favorite-badge {
     display: inline-block;
     margin-bottom: 8px;
@@ -429,4 +507,41 @@ footer p {
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 600;
+}
+
+header nav a[aria-current] {
+    text-decoration: underline;
+}
+
+.route-page {
+    margin-bottom: 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #2f4938;
+    font-weight: bold;
+}
+
+.details-link {
+    display: inline-block;
+    margin: 4px 12px 4px 0;
+    color: #2f4938;
+    font-weight: bold;
+}
+
+.pet-facts {
+    margin-top: 16px;
+    padding-left: 20px;
+}
+
+.dog-image-container figure {
+    margin: 0;
+    text-align: center;
+}
+
+.dog-image-container figcaption {
+    margin-top: 8px;
+    font-weight: bold;
 }
